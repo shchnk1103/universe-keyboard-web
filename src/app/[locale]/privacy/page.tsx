@@ -4,6 +4,7 @@ import { FadeIn } from "@/components/motion/FadeIn";
 import { Container } from "@/components/ui/Container";
 import { MarkdownBody } from "@/components/content/MarkdownBody";
 import { readSyncedMarkdown } from "@/lib/content";
+import { pageAlternates } from "@/lib/routes";
 
 export async function generateMetadata({
   params,
@@ -13,8 +14,9 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
   return {
-    title: t("privacyTitle"),
+    title: { absolute: t("privacyTitle") },
     description: t("privacyDescription"),
+    alternates: pageAlternates(locale, "privacy"),
   };
 }
 

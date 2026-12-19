@@ -4,11 +4,16 @@ import { FadeIn } from "@/components/motion/FadeIn";
 import { Container } from "@/components/ui/Container";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/lib/site";
+import { pageAlternates } from "@/lib/routes";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
-  return { title: t("supportTitle"), description: t("supportDescription") };
+  return {
+    title: { absolute: t("supportTitle") },
+    description: t("supportDescription"),
+    alternates: pageAlternates(locale, "support"),
+  };
 }
 
 export default async function SupportPage({ params }: { params: Promise<{ locale: string }> }) {
