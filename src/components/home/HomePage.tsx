@@ -7,6 +7,14 @@ import { Button } from "@/components/ui/Button";
 import { KeyboardMock } from "@/components/keyboard/KeyboardMock";
 import { downloadHref } from "@/lib/site";
 
+// Showcase 截图位：目前只放占位框，note 写明将来要补哪张真机截图。
+const SHOWCASE_SLOTS = [
+  { note: "待补：九宫格键盘浅色截图" },
+  { note: "待补：九宫格键盘深色截图" },
+  { note: "待补：26 键键盘浅色截图" },
+  { note: "待补：主 App 设置页或方案管理截图" },
+] as const;
+
 export function HomePage() {
   const t = useTranslations("home");
 
@@ -108,16 +116,20 @@ export function HomePage() {
             </FadeIn>
 
             <div className="grid gap-3 sm:grid-cols-2">
-              {[0, 1, 2, 3].map((i) => (
-                <FadeIn key={i} delay={i * 0.06}>
-                  <div className="flex aspect-[9/16] max-h-64 items-center justify-center rounded-2xl border border-dashed border-border-strong bg-card sm:max-h-none sm:aspect-[3/4]">
+              {/* 截图位暂留空，等用户提供真机截图后再替换；不要用假图或旧版本截图。 */}
+              {SHOWCASE_SLOTS.map((slot, i) => (
+                <FadeIn key={slot.note} delay={i * 0.06}>
+                  <div
+                    data-screenshot-note={slot.note}
+                    className="flex aspect-[9/16] max-h-64 items-center justify-center rounded-2xl border border-dashed border-border-strong bg-card sm:max-h-none sm:aspect-[3/4]"
+                  >
                     <div className="px-4 text-center">
                       <div className="mx-auto mb-2 h-8 w-8 rounded-full border border-border bg-accent-soft" />
                       <p className="text-xs text-foreground-muted">
                         {t("showcasePlaceholder")}
                       </p>
                       <p className="mt-1 text-[10px] text-foreground-muted/80">
-                        {i + 1}/4
+                        {i + 1}/{SHOWCASE_SLOTS.length}
                       </p>
                     </div>
                   </div>

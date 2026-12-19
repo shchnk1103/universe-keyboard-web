@@ -42,6 +42,7 @@ export default async function GetStartedPage({
           </div>
         </FadeIn>
 
+        {/* 截图位暂留空：各步骤旁待补 1.0.7 真机「系统设置 / 启用引导 / 方案准备 / 首次输入」截图，等用户提供后再加，不用假图或旧版图。 */}
         <ol className="mt-14 space-y-4">
           {[0, 1, 2, 3, 4].map((i) => (
             <FadeIn key={i} delay={i * 0.05}>

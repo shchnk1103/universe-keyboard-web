@@ -44,11 +44,11 @@
     "pillarsTitle": "Built for everyday typing",
     "pillarsSubtitle": "Not a loud skin keyboard—an input tool that aims for system-like feel while keeping RIME depth.",
     "pillar1Title": "Near-native feel",
-    "pillar1Body": "Layout, feedback, and candidates stay close to the iOS keyboard. Full QWERTY and Chinese nine-key are product work—not a reskin.",
+    "pillar1Body": "Key popups, key vibration and sound, system Shift / Caps Lock symbols, and smoother keyboard-height dragging—versions 1.0.5 through 1.0.7 have kept refining every press, release, and keyboard appearance.",
     "pillar2Title": "Input stays on device",
-    "pillar2Body": "Composition and candidates are handled locally by default. No ads, no selling data. Full Access is explained and purpose-bound.",
+    "pillar2Body": "Composition and candidates are handled locally by default. No selling data, no ad tracking. Full Access is only used for shared settings, RIME resources, local dictionaries, and optional on-device insights—and can be turned off anytime in Settings.",
     "pillar3Title": "The depth of RIME",
-    "pillar3Body": "Schemes such as rime-ice, fuzzy pinyin, user dictionaries, and configurable behavior—desktop RIME ideas under iOS constraints.",
+    "pillar3Body": "Luna Pinyin (朙月) is built in, with rime-ice and Wanxiang available to download; double pinyin (Xiaohe and Ziranma), fuzzy pinyin, and a local user dictionary bring familiar desktop RIME to iOS.",
     "showcaseTitle": "Quiet UI, careful details",
     "showcaseBody": "The main app stays Settings-like; the extension follows native keyboard rhythm and readability. Screenshots and video will replace these placeholders.",
     "showcasePlaceholder": "Device screenshot / video placeholder",
@@ -72,16 +72,16 @@
         "title": "Input experience",
         "items": [
           {
-            "title": "Near-native keyboard chrome",
-            "body": "System-gray surfaces, high-contrast keys, stable hit targets—usability over decoration."
+            "title": "Key popups and key feedback",
+            "body": "Since 1.0.5: pressing a key on the 26-key or nine-key letter pad (2–9) shows a key popup, which can be turned off in Settings. Key vibration and key sound now share one trigger rhythm—long-press delete slides more steadily, and one press never fires feedback twice; Shift / Caps Lock use system symbols since 1.0.6."
           },
           {
-            "title": "Full keyboard & Chinese nine-key",
-            "body": "Both layouts are treated as product surfaces. Nine-key aligns with system-style letter groups and path selection."
+            "title": "Responsive height and first key",
+            "body": "Since 1.0.5 you can preview and adjust keyboard height in Settings. Since 1.0.6 height dragging follows your finger directly with no delayed animation, and first-key response after the keyboard appears is faster. Since 1.0.7 the one-frame flicker when the keyboard appears is gone."
           },
           {
-            "title": "Candidates and paths",
-            "body": "Candidate bar and nine-key pinyin paths prioritize readability and touch accuracy with low visual noise."
+            "title": "26-key and Chinese nine-key",
+            "body": "Full QWERTY and nine-key are both first-class layouts; since 1.0.5 the minimum requirement is iOS 17.0. Picking a candidate in nine-key no longer leaves leftover pinyin (1.0.5); the number pad expands and collapses more smoothly, with 30 quick symbols (1.0.6)."
           }
         ]
       },
@@ -89,16 +89,16 @@
         "title": "RIME & schemes",
         "items": [
           {
-            "title": "librime + librime-lua",
-            "body": "Production path uses pinned RIME artifacts and a clear bridge layer between engine and UI."
-          },
-          {
             "title": "Scheme management",
-            "body": "Deploy and manage schemes in the main app; the extension focuses on session input, not heavy deployment."
+            "body": "Luna Pinyin (朙月) is built in and works offline with no download; rime-ice (recommended) and Wanxiang can be downloaded in the app after reviewing and accepting their licenses. The list only shows three states—in use, installed, available to download—so you never manage files yourself."
           },
           {
-            "title": "Fuzzy pinyin & dictionaries",
-            "body": "Configurable fuzzy pinyin and local user-dictionary paths so input adapts to how you type."
+            "title": "Xiaohe / Ziranma double pinyin",
+            "body": "Since 1.0.5: the 26-key keyboard can switch to double pinyin, with full-pinyin finals shown under the keys to ease the transition. Double pinyin follows the Simplified/Traditional switch, and switching back to full pinyin restores your previous settings automatically."
+          },
+          {
+            "title": "Fuzzy pinyin and local dictionary",
+            "body": "Fuzzy pinyin can be enabled for full-pinyin schemes (double pinyin is two keys per syllable, so it does not apply there). A local user dictionary learns from your picks and stays on your device."
           }
         ]
       },
@@ -106,16 +106,16 @@
         "title": "On-device intelligence",
         "items": [
           {
-            "title": "Typing intelligence (optional)",
-            "body": "Off by default. When enabled, only aggregate stats stay on device—original text is not kept."
+            "title": "English candidates ranked by common usage",
+            "body": "Since 1.0.6: the built-in English word list is ranked by word frequency, so common words such as word / work / world appear first instead of being buried among rare ones."
           },
           {
-            "title": "Correction with bounds",
-            "body": "Correction and related learning are bounded and clearable; host context is not quietly exported."
+            "title": "English candidates with Caps Lock",
+            "body": "Since 1.0.6: on the Chinese 26-key keyboard, letters typed with Caps Lock on use English prefix candidates shown first in the candidate bar—no switching keyboards mid-sentence."
           },
           {
-            "title": "Configurable feedback",
-            "body": "Sound and haptics stay under your control in settings."
+            "title": "Prediction",
+            "body": "Since 1.0.6: a built-in prediction database is the primary source for next-word suggestions, falling back to the built-in word list if it is missing. Everything runs on device."
           }
         ]
       },
@@ -128,11 +128,11 @@
           },
           {
             "title": "Optional settings sync",
-            "body": "RIME settings sync only after you choose a destination; sensitive profiles can leave the device encrypted by design."
+            "body": "RIME settings sync is off by default and only starts after you choose a destination. The settings bundle is encrypted before it leaves the device and never includes input text, candidates, dictionaries, or typing insights."
           },
           {
             "title": "Standard RIME sync",
-            "body": "With explicit confirmation, dictionary snapshots can interoperate with compatible RIME frontends—separate from the input path."
+            "body": "Off by default; after you confirm manually, it runs RIME's own user-data sync into the shared folder you chose. Those files are not encrypted here and do not include typing insights, logs, or downloaded resources."
           }
         ]
       }
@@ -144,31 +144,31 @@
     "note": "Labels vary by iOS version. Screenshots will be added when assets are ready.",
     "steps": [
       {
-        "title": "Install the app",
-        "body": "Install Universe Keyboard from the App Store and open the main app once to finish basic onboarding."
+        "title": "Install and open the app",
+        "body": "Install Universe Keyboard from the App Store and open the main app. On first launch you'll see a setup guide—follow it step by step, or tap “Later” for now and reopen the guide anytime in the app."
       },
       {
-        "title": "Add the keyboard",
-        "body": "Go to Settings → General → Keyboard → Keyboards → Add New Keyboard… and choose Universe Keyboard."
+        "title": "Add Universe Keyboard",
+        "body": "Go to Settings → General → Keyboard → Keyboards → Add New Keyboard… and choose Universe Keyboard. iOS does not allow apps to add it for you, so this must be done here by hand; then return to the app and tap “Added, continue”."
       },
       {
         "title": "Allow Full Access if needed",
-        "body": "If you need shared configuration, local dictionary learning, or other documented optional capabilities, allow Full Access. You can revoke it anytime in system settings."
+        "body": "Basic typing does not need Full Access. For shared settings, local dictionary learning, shared feedback such as key vibration, clipboard preview, or typing insights, tap Universe Keyboard in the keyboard list, turn on Allow Full Access, and confirm the system prompt—then return to the app and tap “Enabled, continue”. You can turn it off anytime in Settings."
       },
       {
-        "title": "Deploy an input scheme",
-        "body": "Return to the main app and install/deploy a RIME scheme (e.g. rime-ice resources) until status is ready."
+        "title": "Prepare an input scheme",
+        "body": "Back in the app's guide, choose and deploy an input scheme: the built-in Luna Pinyin (朙月) needs no download; open-source schemes such as rime-ice (recommended) and Wanxiang require reviewing and accepting their license first. Once the status says the current scheme is installed and deployed, you're set. More scheme management lives in Settings → Rime."
       },
       {
-        "title": "Switch keyboards in any app",
-        "body": "While typing, hold the globe key or use the keyboard switcher and select Universe Keyboard."
+        "title": "Finish your first Chinese input",
+        "body": "Tap the trial field in the guide, switch to Universe Keyboard with the globe key, type anything, pick a candidate to commit, and tap “I typed successfully”. After that, use the globe key or the keyboard switcher in any app to select Universe Keyboard."
       }
     ],
     "faqTitle": "FAQ",
     "faqs": [
       {
         "q": "Why Full Access?",
-        "a": "To read the shared container prepared by the main app, settings, and local resources. The design is not to upload your keystrokes. See the privacy policy."
+        "a": "It reads the shared settings, RIME resources, local dictionary learning, and shared feedback such as key vibration prepared by the main app, plus clipboard preview and typing insights if you turn them on. Ordinary typing does not need Full Access, and it is not used to upload your keystrokes. See the privacy policy."
       },
       {
         "q": "Do you upload what I type?",
