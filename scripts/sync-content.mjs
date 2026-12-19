@@ -102,6 +102,70 @@ for (const file of files) {
   fs.writeFileSync(file.to, body, "utf8");
   console.log(`[sync] wrote ${path.relative(root, file.to)}`);
   ok += 1;
+
+  // Local builds (where the product repo exists) regenerate content/synced/,
+  // while CI has no product repo and publishes the committed fallback instead.
+  // Report drift so the fallback stays a faithful snapshot of the product policy.
+  const fallbackPath = path.join(root, "content", "fallback", path.basename(file.to));
+  if (fs.existsSync(fallbackPath)) {
+    const fallbackBody = fs.readFileSync(fallbackPath, "utf8");
+    if (fallbackBody.trim() !== body.trim()) {
+      warn(
+        `${path.relative(root, fallbackPath)} differs from the product privacy policy ` +
+          "— copy the synced English policy into content/fallback/ and update the Chinese translation.",
+      );
+    }
+  }
+}
+
+// Guard the files CI depends on: content/fallback/PRIVACY_POLICY*.md must exist
+// and agree on the effective date, otherwise the published policy is incomplete
+// or bilingual versions have drifted apart.
+function readEffectiveDate(text, pattern) {
+  const match = text.match(pattern);
+  return match ? match[1] : null;
+}
+
+const fallbackPrivacy = [
+  {
+    path: path.join(root, "content", "fallback", "PRIVACY_POLICY.md"),
+    datePattern: /\*\*Effective date:\*\*\s*([0-9-]+)/,
+  },
+  {
+    path: path.join(root, "content", "fallback", "PRIVACY_POLICY.zh.md"),
+    datePattern: /\*\*生效日期：\*\*\s*([0-9-]+)/,
+  },
+];
+
+const fallbackDates = [];
+for (const item of fallbackPrivacy) {
+  if (!fs.existsSync(item.path)) {
+    console.error(`[sync] missing committed fallback privacy policy: ${path.relative(root, item.path)}`);
+    process.exitCode = 1;
+    continue;
+  }
+  const text = fs.readFileSync(item.path, "utf8");
+  const date = readEffectiveDate(text, item.datePattern);
+  if (!date) {
+    console.error(
+      `[sync] no effective date found in ${path.relative(root, item.path)}`,
+    );
+    process.exitCode = 1;
+    continue;
+  }
+  fallbackDates.push({ file: path.relative(root, item.path), date });
+}
+
+if (fallbackDates.length === 2 && fallbackDates[0].date !== fallbackDates[1].date) {
+  console.error(
+    `[sync] fallback privacy policies disagree on effective date: ` +
+      `${fallbackDates[0].file}=${fallbackDates[0].date}, ${fallbackDates[1].file}=${fallbackDates[1].date}`,
+  );
+  process.exitCode = 1;
+} else if (fallbackDates.length === 2) {
+  console.log(
+    `[sync] committed fallback privacy policy effective date: ${fallbackDates[0].date}`,
+  );
 }
 
 const meta = {
