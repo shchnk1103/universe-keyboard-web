@@ -22,7 +22,7 @@
     "changelog": "更新",
     "about": "关于",
     "privacy": "隐私",
-    "download": "即将上架",
+    "download": "下载",
     "github": "GitHub",
     "support": "支持"
   },
@@ -38,9 +38,9 @@
     "badge": "iOS · RIME · 本地优先",
     "heroTitle": "接近原生的\n中文输入。",
     "heroSubtitle": "Universe Keyboard 是一款由 RIME 驱动的 iOS 第三方中文输入法。安静、精准，尽量像系统键盘一样不打扰你。",
-    "ctaPrimary": "即将上架 App Store",
+    "ctaPrimary": "从 App Store 下载",
     "ctaSecondary": "查看功能",
-    "ctaHint": "下载链接占位 · 上架后将在此更新",
+    "ctaHint": "已在 App Store 上架 · 点按即可前往",
     "pillarsTitle": "为日常输入而设计",
     "pillarsSubtitle": "不是堆功能的热闹键盘，而是尽量接近系统体验、又保留 RIME 深度的输入工具。",
     "pillar1Title": "原生感体验",
@@ -61,7 +61,7 @@
     "trust3Title": "开源与可审计",
     "trust3Body": "核心工程以 MIT 开源；上游 RIME / 方案许可证在应用内与站点中说明。",
     "ctaBandTitle": "准备好换一种更安静的输入方式？",
-    "ctaBandBody": "App Store 链接就绪后将出现在这里。你也可以先阅读功能说明与启用步骤。",
+    "ctaBandBody": "Universe Keyboard 已在 App Store 上架。点按上方按钮即可下载，也可以先阅读功能说明与启用步骤。",
     "ctaBandButton": "阅读开始使用"
   },
   "features": {
@@ -145,7 +145,7 @@
     "steps": [
       {
         "title": "安装 App",
-        "body": "从 App Store（上架后）安装 Universe Keyboard，并打开一次主 App，完成引导中的基础准备。"
+        "body": "从 App Store 安装 Universe Keyboard，并打开一次主 App，完成引导中的基础准备。"
       },
       {
         "title": "添加键盘",
@@ -179,8 +179,8 @@
         "a": "目标是接近系统的手感与安静外观，同时提供 RIME 方案、布局与可配置输入行为。"
       },
       {
-        "q": "App Store 什么时候能下？",
-        "a": "下载入口目前为占位。上架后会在本站首页与导航中更新链接。"
+        "q": "怎么下载？",
+        "a": "Universe Keyboard 已在 App Store 上架。点按本站任意下载按钮即可前往 App Store 页面安装。"
       }
     ]
   },
@@ -214,7 +214,6 @@
   },
   "common": {
     "learnMore": "了解更多",
-    "comingSoon": "即将推出",
     "placeholder": "占位",
     "language": "语言"
   },
