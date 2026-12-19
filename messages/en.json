@@ -22,7 +22,7 @@
     "changelog": "Changelog",
     "about": "About",
     "privacy": "Privacy",
-    "download": "Coming soon",
+    "download": "Download",
     "github": "GitHub",
     "support": "Support"
   },
@@ -38,9 +38,9 @@
     "badge": "iOS · RIME · On-device first",
     "heroTitle": "Chinese input\nthat feels native.",
     "heroSubtitle": "Universe Keyboard is a RIME-powered third-party Chinese keyboard for iOS—quiet, precise, and designed to stay out of your way.",
-    "ctaPrimary": "Coming soon to the App Store",
+    "ctaPrimary": "Download on the App Store",
     "ctaSecondary": "Explore features",
-    "ctaHint": "Download link placeholder · will update after release",
+    "ctaHint": "Available now on the App Store · tap to open",
     "pillarsTitle": "Built for everyday typing",
     "pillarsSubtitle": "Not a loud skin keyboard—an input tool that aims for system-like feel while keeping RIME depth.",
     "pillar1Title": "Near-native feel",
@@ -61,7 +61,7 @@
     "trust3Title": "Open and auditable",
     "trust3Body": "Core project code is MIT. Upstream RIME and scheme licenses are documented in-app and here.",
     "ctaBandTitle": "Ready for a quieter input experience?",
-    "ctaBandBody": "The App Store link will land here when available. Meanwhile, read features and setup steps.",
+    "ctaBandBody": "Universe Keyboard is available on the App Store now. Use the button above to download, or read the feature overview and setup steps first.",
     "ctaBandButton": "Read get started"
   },
   "features": {
@@ -145,7 +145,7 @@
     "steps": [
       {
         "title": "Install the app",
-        "body": "Install Universe Keyboard from the App Store (when available) and open the main app once to finish basic onboarding."
+        "body": "Install Universe Keyboard from the App Store and open the main app once to finish basic onboarding."
       },
       {
         "title": "Add the keyboard",
@@ -179,8 +179,8 @@
         "a": "It aims for a similar quiet feel while offering RIME schemes, layouts, and configurable input behavior."
       },
       {
-        "q": "When can I download it?",
-        "a": "The download CTA is a placeholder. Links will be updated on this site after release."
+        "q": "How do I download it?",
+        "a": "Universe Keyboard is available on the App Store. Any download button on this site takes you to the listing."
       }
     ]
   },
@@ -214,7 +214,6 @@
   },
   "common": {
     "learnMore": "Learn more",
-    "comingSoon": "Coming soon",
     "placeholder": "Placeholder",
     "language": "Language"
   },
