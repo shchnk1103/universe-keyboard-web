@@ -26,7 +26,9 @@ export default async function ChangelogPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("changelog");
-  const { markdown } = readSyncedMarkdown("CHANGELOG.md");
+  const { markdown } = readSyncedMarkdown(
+    locale === "zh" ? "CHANGELOG.zh.md" : "CHANGELOG.md",
+  );
 
   return (
     <div className="pb-20 pt-14 sm:pb-28 sm:pt-20">

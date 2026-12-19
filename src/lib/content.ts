@@ -13,8 +13,12 @@ export function readSyncedMarkdown(filename: string): {
   let markdown: string | null = null;
   let source: "synced" | "fallback" = "fallback";
 
-  // The public changelog must never come from an old synced engineering log.
-  if (filename !== "CHANGELOG.md" && fs.existsSync(syncedPath)) {
+  // The public changelog is maintained in content/fallback (one file per locale)
+  // and must never come from an old synced engineering log.
+  const isPublicChangelog =
+    filename === "CHANGELOG.md" || filename === "CHANGELOG.zh.md";
+
+  if (!isPublicChangelog && fs.existsSync(syncedPath)) {
     markdown = fs.readFileSync(syncedPath, "utf8");
     source = "synced";
   } else if (fs.existsSync(fallbackPath)) {
