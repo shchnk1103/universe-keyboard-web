@@ -5,6 +5,14 @@
  *
  * Default main repo path: ../Universe Keyboard (sibling of UniverseWeb)
  * Override: MAIN_REPO_PATH=/path/to/Universe Keyboard npm run sync:content
+ *
+ * Missing source behaviour (T1.4):
+ * - Never leave a stale copy behind: if the source file is missing, any
+ *   previously synced copy of that file is deleted so the build falls back
+ *   to the committed file in content/fallback/.
+ * - Always print a prominent warning (GitHub Actions annotation when running
+ *   in CI). Set SYNC_REQUIRE_SOURCE=1 to turn a missing source into a hard
+ *   failure instead of a warning.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -17,6 +25,7 @@ const outDir = path.join(root, "content", "synced");
 const mainRepo =
   process.env.MAIN_REPO_PATH ||
   path.resolve(root, "..", "Universe Keyboard");
+const requireSource = process.env.SYNC_REQUIRE_SOURCE === "1";
 
 const files = [
   {
@@ -25,8 +34,24 @@ const files = [
     transform: (s) => toPublicPrivacyMarkdown(s),
   },
   // The main repo CHANGELOG is an internal engineering log; the public changelog
-  // page is maintained only in content/fallback/CHANGELOG.md.
+  // is maintained only in content/fallback/CHANGELOG*.md.
 ];
+
+/** Remove a file left over from an earlier sync so stale content is never bundled. */
+function removeStaleCopy(file) {
+  if (fs.existsSync(file.to)) {
+    fs.rmSync(file.to);
+    console.warn(`[sync] removed stale copy: ${path.relative(root, file.to)}`);
+  }
+}
+
+function warn(message) {
+  // GitHub Actions turns this line into a workflow warning annotation.
+  if (process.env.GITHUB_ACTIONS === "true") {
+    console.warn(`::warning title=content sync::${message}`);
+  }
+  console.warn(`[sync] WARNING: ${message}`);
+}
 
 function toPublicPrivacyMarkdown(markdown) {
   let text = markdown.replace(/\r\n/g, "\n");
@@ -53,12 +78,22 @@ function ensureDir(dir) {
 
 ensureDir(outDir);
 
+// Remove files that used to be synced but are no longer part of the sync list
+// (the old engineering CHANGELOG copy).
+for (const staleName of ["CHANGELOG.md", "CHANGELOG.zh.md"]) {
+  removeStaleCopy({ to: path.join(outDir, staleName) });
+}
+
 let ok = 0;
 let missing = 0;
 
 for (const file of files) {
   if (!fs.existsSync(file.from)) {
-    console.warn(`[sync] skip (not found): ${file.from}`);
+    removeStaleCopy(file);
+    warn(
+      `source not found: ${file.from} — build will use content/fallback/ instead. ` +
+        "Set MAIN_REPO_PATH, or SYNC_REQUIRE_SOURCE=1 to fail the build.",
+    );
     missing += 1;
     continue;
   }
@@ -81,11 +116,15 @@ fs.writeFileSync(
   "utf8",
 );
 
-if (ok === 0) {
-  console.warn(
-    "[sync] no files copied — site will use content/fallback. Set MAIN_REPO_PATH if needed.",
+if (missing > 0) {
+  warn(
+    `${missing} source file(s) missing — site will use content/fallback/. ` +
+      "Set MAIN_REPO_PATH if needed.",
   );
-  process.exitCode = 0;
+  if (requireSource) {
+    console.error("[sync] SYNC_REQUIRE_SOURCE=1 — failing because source is missing.");
+    process.exitCode = 1;
+  }
 } else {
   console.log(`[sync] done (${ok} file(s))`);
 }
