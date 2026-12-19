@@ -12,7 +12,7 @@
     "aboutTitle": "About — Universe Keyboard",
     "aboutDescription": "Project background, licenses, and credits.",
     "changelogTitle": "Changelog — Universe Keyboard",
-    "changelogDescription": "Product and engineering updates.",
+    "changelogDescription": "Release notes for Universe Keyboard.",
     "supportTitle": "Support — Universe Keyboard",
     "supportDescription": "Get help and contact Universe Keyboard."
   },
@@ -209,7 +209,7 @@
   },
   "changelog": {
     "title": "Changelog",
-    "subtitle": "Recent product and engineering changes.",
+    "subtitle": "What's new in each release.",
     "empty": "No entries yet."
   },
   "common": {
