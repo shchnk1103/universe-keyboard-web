@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { Container } from "@/components/ui/Container";
+import { pageAlternates } from "@/lib/routes";
 
 export async function generateMetadata({
   params,
@@ -11,8 +12,9 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
   return {
-    title: t("featuresTitle"),
+    title: { absolute: t("featuresTitle") },
     description: t("featuresDescription"),
+    alternates: pageAlternates(locale, "features"),
   };
 }
 

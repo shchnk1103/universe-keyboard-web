@@ -4,6 +4,7 @@ import { FadeIn } from "@/components/motion/FadeIn";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { downloadHref } from "@/lib/site";
+import { pageAlternates } from "@/lib/routes";
 
 export async function generateMetadata({
   params,
@@ -13,8 +14,9 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
   return {
-    title: t("getStartedTitle"),
+    title: { absolute: t("getStartedTitle") },
     description: t("getStartedDescription"),
+    alternates: pageAlternates(locale, "get-started"),
   };
 }
 
