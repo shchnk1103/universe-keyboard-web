@@ -19,12 +19,15 @@ const navKeys = [
 
 export function Header() {
   const t = useTranslations("nav");
+  const a11y = useTranslations("a11y");
   const pathname = usePathname();
   const locale = useLocale() as AppLocale;
   const { theme, setTheme, resolvedTheme } = useTheme();
   const [open, setOpen] = useState(false);
 
   const otherLocale: AppLocale = locale === "zh" ? "en" : "zh";
+  // next-themes 在水合前拿不到 resolvedTheme，此时按 light 处理，水合后会随实际主题更新标签
+  const isDark = resolvedTheme === "dark" || theme === "dark";
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/80 bg-background/75 backdrop-blur-xl">
@@ -32,6 +35,7 @@ export function Header() {
         <div className="flex items-center gap-8">
           <Link
             href="/"
+            aria-label={siteConfig.name}
             className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight"
           >
             <span className="relative flex h-6 w-6 items-center justify-center rounded-[7px] bg-foreground text-[10px] font-bold text-background shadow-[0_0_0_1px_rgba(255,255,255,0.08)_inset]">
@@ -41,7 +45,7 @@ export function Header() {
             <span className="hidden sm:inline">{siteConfig.name}</span>
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex">
+          <nav aria-label={t("primary")} className="hidden items-center gap-1 md:flex">
             {navKeys.map((item) => {
               const active =
                 pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -49,6 +53,7 @@ export function Header() {
                 <Link
                   key={item.key}
                   href={item.href}
+                  aria-current={active ? "page" : undefined}
                   className={cn(
                     "rounded-full px-3 py-1.5 text-sm transition-colors",
                     active
@@ -67,21 +72,18 @@ export function Header() {
           <Link
             href={pathname}
             locale={otherLocale}
+            hrefLang={otherLocale === "zh" ? "zh-CN" : "en"}
             className="rounded-full px-2.5 py-1.5 text-xs font-medium text-foreground-secondary transition hover:bg-accent-soft hover:text-foreground"
-            aria-label={otherLocale === "zh" ? "中文" : "English"}
+            aria-label={otherLocale === "zh" ? t("switchToZh") : t("switchToEn")}
           >
             {otherLocale === "zh" ? "中文" : "EN"}
           </Link>
 
           <button
             type="button"
-            onClick={() =>
-              setTheme(
-                resolvedTheme === "dark" || theme === "dark" ? "light" : "dark",
-              )
-            }
+            onClick={() => setTheme(isDark ? "light" : "dark")}
             className="rounded-full p-2 text-foreground-secondary transition hover:bg-accent-soft hover:text-foreground"
-            aria-label="Toggle theme"
+            aria-label={isDark ? t("switchToLight") : t("switchToDark")}
           >
             <ThemeIcon />
           </button>
@@ -91,9 +93,11 @@ export function Header() {
             target="_blank"
             rel="noopener noreferrer"
             className="hidden rounded-full p-2 text-foreground-secondary transition hover:bg-accent-soft hover:text-foreground sm:inline-flex"
-            aria-label="GitHub"
           >
             <GitHubIcon />
+            <span className="sr-only">
+              {t("github")} {a11y("opensInNewTab")}
+            </span>
           </a>
 
           <Button
@@ -108,7 +112,9 @@ export function Header() {
             type="button"
             className="rounded-full p-2 text-foreground-secondary md:hidden"
             onClick={() => setOpen((v) => !v)}
-            aria-label="Menu"
+            aria-label={open ? t("closeMenu") : t("openMenu")}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
           >
             <MenuIcon open={open} />
           </button>
@@ -116,22 +122,40 @@ export function Header() {
       </Container>
 
       {open && (
-        <div className="border-t border-border bg-background md:hidden">
+        <nav
+          id="mobile-nav"
+          aria-label={t("primary")}
+          className="border-t border-border bg-background md:hidden"
+        >
           <Container className="flex flex-col gap-1 py-3">
-            {navKeys.map((item) => (
-              <Link
-                key={item.key}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm text-foreground-secondary hover:bg-accent-soft hover:text-foreground"
-              >
-                {t(item.key)}
-              </Link>
-            ))}
+            {navKeys.map((item) => {
+              const active =
+                pathname === item.href || pathname.startsWith(`${item.href}/`);
+              return (
+                <Link
+                  key={item.key}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "rounded-lg px-3 py-2.5 text-sm hover:bg-accent-soft hover:text-foreground",
+                    active ? "bg-accent-soft text-foreground" : "text-foreground-secondary",
+                  )}
+                >
+                  {t(item.key)}
+                </Link>
+              );
+            })}
             <Link
               href="/privacy"
               onClick={() => setOpen(false)}
-              className="rounded-lg px-3 py-2.5 text-sm text-foreground-secondary hover:bg-accent-soft hover:text-foreground"
+              aria-current={pathname === "/privacy" ? "page" : undefined}
+              className={cn(
+                "rounded-lg px-3 py-2.5 text-sm hover:bg-accent-soft hover:text-foreground",
+                pathname === "/privacy"
+                  ? "bg-accent-soft text-foreground"
+                  : "text-foreground-secondary",
+              )}
             >
               {t("privacy")}
             </Link>
@@ -139,7 +163,7 @@ export function Header() {
               {t("download")}
             </Button>
           </Container>
-        </div>
+        </nav>
       )}
     </header>
   );

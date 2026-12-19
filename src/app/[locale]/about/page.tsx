@@ -28,6 +28,7 @@ export default async function AboutPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("about");
+  const a11y = await getTranslations("a11y");
 
   return (
     <div className="pb-20 pt-14 sm:pb-28 sm:pt-20">
@@ -58,7 +59,7 @@ export default async function AboutPage({
                 key={i}
                 className="flex gap-3 text-sm text-foreground-secondary"
               >
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                 {t(`stack.${i}`)}
               </li>
             ))}
@@ -87,6 +88,7 @@ export default async function AboutPage({
                 className="text-accent underline-offset-4 hover:underline"
               >
                 {t("github")}
+                <span className="sr-only"> {a11y("opensInNewTab")}</span>
               </a>
             </li>
             <li>

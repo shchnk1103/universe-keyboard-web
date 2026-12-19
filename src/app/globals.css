@@ -6,15 +6,17 @@
   --background-elevated: #ffffff;
   --foreground: #0a0a0a;
   --foreground-secondary: #5c5c5c;
-  --foreground-muted: #8a8a8a;
+  /* T3.4: 原 #8a8a8a 在 #f5f5f5 上对比度仅约 3.1:1，调深到 4.8:1 以通过 WCAG AA 正文要求 */
+  --foreground-muted: #6e6e6e;
   --border: rgba(0, 0, 0, 0.08);
   --border-strong: rgba(0, 0, 0, 0.12);
-  --accent: #5e6ad2;
+  /* T3.4: 原 #5e6ad2 在 #f5f5f5 / accent-soft 上对比度不足 4.5:1，调深后满足正文链接与强调文字 */
+  --accent: #4c58c2;
   --accent-soft: rgba(94, 106, 210, 0.12);
   --accent-glow: rgba(94, 106, 210, 0.35);
   --card: rgba(255, 255, 255, 0.72);
   --card-solid: #ffffff;
-  --ring: rgba(94, 106, 210, 0.45);
+  --ring: rgba(76, 88, 194, 0.75);
   --hero-glow: radial-gradient(
     60% 50% at 50% -10%,
     rgba(94, 106, 210, 0.16),
@@ -34,7 +36,8 @@
   --background-elevated: #0f1011;
   --foreground: #f7f8f8;
   --foreground-secondary: #8a8f98;
-  --foreground-muted: #62666d;
+  /* T3.4: 原 #62666d 在 #08090a 上对比度约 3.4:1，调亮到约 5:1 以通过 WCAG AA 正文要求 */
+  --foreground-muted: #7c8088;
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.12);
   --accent: #7170ff;
@@ -42,7 +45,7 @@
   --accent-glow: rgba(113, 112, 255, 0.4);
   --card: rgba(255, 255, 255, 0.03);
   --card-solid: #121314;
-  --ring: rgba(113, 112, 255, 0.5);
+  --ring: rgba(113, 112, 255, 0.75);
   --hero-glow: radial-gradient(
     55% 45% at 50% -5%,
     rgba(113, 112, 255, 0.22),
@@ -74,8 +77,30 @@
   --font-mono: var(--font-geist-mono);
 }
 
-html {
-  scroll-behavior: smooth;
+/* T3.4: 仅在用户未要求减少动态效果时启用平滑滚动 */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* T3.4: 系统设置「减少动态效果」时，关闭过渡与动画（保留即时的状态切换） */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* T3.4: 全站统一的键盘焦点指示（按钮等已有独立 ring 的组件仍可覆盖） */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 body {
@@ -111,10 +136,10 @@ body {
   font-size: 0.9375rem;
 }
 
-.prose-site h1,
 .prose-site h2,
 .prose-site h3,
-.prose-site h4 {
+.prose-site h4,
+.prose-site h5 {
   color: var(--foreground);
   font-weight: 560;
   letter-spacing: -0.02em;
@@ -122,17 +147,18 @@ body {
   margin-bottom: 0.75rem;
 }
 
-.prose-site h1 {
+/* Markdown 内容被降一级标题（h1→h2、h2→h3、h3→h4），避免与页面自身的 h1 重复 */
+.prose-site h2 {
   font-size: 1.75rem;
 }
 
-.prose-site h2 {
+.prose-site h3 {
   font-size: 1.35rem;
   padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--border);
 }
 
-.prose-site h3 {
+.prose-site h4 {
   font-size: 1.1rem;
 }
 

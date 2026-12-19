@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type HTMLMotionProps } from "framer-motion";
+import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
@@ -20,11 +20,14 @@ export function FadeIn({
   once = true,
   ...rest
 }: FadeInProps) {
+  // 用户开启「减少动态效果」时直接渲染最终状态，不做淡入位移动画
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <motion.div
       className={cn(className)}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y }}
+      whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once, margin: "-40px" }}
       transition={{
         duration: 0.55,
