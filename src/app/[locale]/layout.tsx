@@ -62,18 +62,31 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
   const messages = await getMessages();
+  const a11y = await getTranslations({ locale, namespace: "a11y" });
+
+  // T3.4: 给屏幕阅读器与 hreflang 一个完整的语言标签（zh → zh-CN）
+  const htmlLang = locale === "zh" ? "zh-CN" : locale;
 
   return (
     <html
-      lang={locale}
+      lang={htmlLang}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col font-sans">
         <ThemeProvider>
           <NextIntlClientProvider messages={messages}>
+            {/* T3.4: 键盘用户按 Tab 第一下可跳过导航直达正文 */}
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-background"
+            >
+              {a11y("skipToContent")}
+            </a>
             <Header />
-            <main className="flex-1">{children}</main>
+            <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+              {children}
+            </main>
             <Footer />
           </NextIntlClientProvider>
         </ThemeProvider>

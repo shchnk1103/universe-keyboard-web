@@ -24,7 +24,14 @@
     "privacy": "Privacy",
     "download": "Download",
     "github": "GitHub",
-    "support": "Support"
+    "support": "Support",
+    "primary": "Primary",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme",
+    "switchToZh": "Switch language to Chinese",
+    "switchToEn": "Switch language to English"
   },
   "footer": {
     "tagline": "Chinese input that feels native.",
@@ -222,5 +229,9 @@
     "subtitle": "For help or feedback, contact us by email.",
     "guide": "Get started",
     "privacy": "Privacy policy"
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "opensInNewTab": "(opens in new tab)"
   }
 }

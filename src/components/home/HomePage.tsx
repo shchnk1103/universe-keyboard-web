@@ -89,7 +89,10 @@ export function HomePage() {
             {pillars.map((p, i) => (
               <FadeIn key={p.title} delay={i * 0.08}>
                 <article className="group h-full rounded-2xl border border-border bg-card p-6 transition duration-300 hover:border-border-strong hover:bg-card-solid hover:shadow-[var(--shadow-soft)]">
-                  <div className="mb-4 flex h-8 w-8 items-center justify-center rounded-lg bg-accent-soft text-xs font-semibold text-accent">
+                  <div
+                    aria-hidden="true"
+                    className="mb-4 flex h-8 w-8 items-center justify-center rounded-lg bg-accent-soft text-xs font-semibold text-accent"
+                  >
                     0{i + 1}
                   </div>
                   <h3 className="text-lg font-medium tracking-tight">{p.title}</h3>
@@ -124,11 +127,17 @@ export function HomePage() {
                     className="flex aspect-[9/16] max-h-64 items-center justify-center rounded-2xl border border-dashed border-border-strong bg-card sm:max-h-none sm:aspect-[3/4]"
                   >
                     <div className="px-4 text-center">
-                      <div className="mx-auto mb-2 h-8 w-8 rounded-full border border-border bg-accent-soft" />
+                      <div
+                        aria-hidden="true"
+                        className="mx-auto mb-2 h-8 w-8 rounded-full border border-border bg-accent-soft"
+                      />
                       <p className="text-xs text-foreground-muted">
                         {t("showcasePlaceholder")}
                       </p>
-                      <p className="mt-1 text-[10px] text-foreground-muted/80">
+                      <p
+                        aria-hidden="true"
+                        className="mt-1 text-[10px] text-foreground-muted"
+                      >
                         {i + 1}/{SHOWCASE_SLOTS.length}
                       </p>
                     </div>

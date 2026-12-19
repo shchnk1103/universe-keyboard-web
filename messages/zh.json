@@ -24,7 +24,14 @@
     "privacy": "隐私",
     "download": "下载",
     "github": "GitHub",
-    "support": "支持"
+    "support": "支持",
+    "primary": "主导航",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "switchToLight": "切换到浅色主题",
+    "switchToDark": "切换到深色主题",
+    "switchToZh": "切换到中文",
+    "switchToEn": "切换到英文"
   },
   "footer": {
     "tagline": "接近原生的中文输入。",
@@ -222,5 +229,9 @@
     "subtitle": "如需帮助或提供反馈，请通过电子邮件联系我们。",
     "guide": "上手指南",
     "privacy": "隐私政策"
+  },
+  "a11y": {
+    "skipToContent": "跳到主要内容",
+    "opensInNewTab": "（在新标签页打开）"
   }
 }

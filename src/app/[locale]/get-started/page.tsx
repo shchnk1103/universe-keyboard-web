@@ -49,7 +49,10 @@ export default async function GetStartedPage({
           {[0, 1, 2, 3, 4].map((i) => (
             <FadeIn key={i} delay={i * 0.05}>
               <li className="flex gap-4 rounded-2xl border border-border bg-card p-5 sm:p-6">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-sm font-semibold text-accent">
+                <span
+                  aria-hidden="true"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-sm font-semibold text-accent"
+                >
                   {i + 1}
                 </span>
                 <div>
@@ -78,7 +81,10 @@ export default async function GetStartedPage({
                   <summary className="cursor-pointer list-none px-5 py-4 font-medium tracking-tight marker:content-none [&::-webkit-details-marker]:hidden">
                     <span className="flex items-center justify-between gap-3">
                       {t(`faqs.${i}.q`)}
-                      <span className="text-foreground-muted transition group-open:rotate-45">
+                      <span
+                        aria-hidden="true"
+                        className="text-foreground-muted transition group-open:rotate-45"
+                      >
                         +
                       </span>
                     </span>
